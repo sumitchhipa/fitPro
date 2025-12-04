@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitPro | Manage Users</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3a6186, #89253e);
+      margin: 0;
+      color: #fff;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #fff;
+      font-size: 30px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.15);
+      margin: 12px 0;
+      padding: 15px 20px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    li b {
+      font-size: 18px;
+      color: #fff;
+    }
+
+    li span {
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    a.edit-btn {
+      background: #00c6ff;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-right: 10px;
+      transition: 0.3s;
+    }
+
+    a.edit-btn:hover {
+      background: #0072ff;
+      transform: scale(1.05);
+    }
+
+    button {
+      background: #ff4b2b;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff6a00;
+      transform: scale(1.05);
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: #00c6ff;
+    }
+  </style>
+</head>
+<body>
+  <header>FitPro Admin Panel</header>
+  <div class="container">
+    <h2>Manage Registered Users 👥</h2>
+    <ul>
+      {% for username, data in users.items() %}
+        <li>
+          <div>
+            <b>{{ username }}</b>
+            <span>{{ data.email }}</span>
+          </div>
+          <div>
+            <a href="/admin/users/edit/{{ username }}" class="edit-btn">Edit</a>
+            <form method="POST" action="/admin/users/delete/{{ username }}" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <a href="/admin/dashboard" class="back-link">⬅ Back to Dashboard</a>
+  </div>
+</body>
+</html>

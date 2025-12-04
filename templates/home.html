@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitPro - Home</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 60px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      animation: slideDown 1s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-60px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 26px;
+      color: white;
+      font-weight: bold;
+    }
+    .logo img {
+      width: 45px;
+      height: 45px;
+      margin-right: 10px;
+      border-radius: 50%;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: .3s;
+    }
+    .nav-links a:hover { color: #000; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 110px 20px 50px;
+      color: white;
+      animation: fadeIn 1.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(255,255,255,0.6);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {text-shadow: 0 0 10px #fff;}
+      to {text-shadow: 0 0 35px #fff;}
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 650px;
+      margin: 0 auto 35px;
+      color: #eef8ff;
+    }
+
+    .hero button {
+      padding: 14px 32px;
+      border: none;
+      background-color: white;
+      color: #0072ff;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all .3s ease;
+    }
+    .hero button:hover {
+      background-color: #0072ff;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* CARDS SECTION */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 25px;
+      margin: 30px auto 80px;
+      max-width:1000px;
+      padding:0 30px;
+      animation: fadeUp 1.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      border-radius:12px;
+      padding:30px 20px;
+      text-align:center;
+      backdrop-filter: blur(12px);
+      box-shadow:0 6px 20px rgba(0,0,0,0.2);
+      transition:.3s;
+    }
+    .card:hover {
+      transform: translateY(-7px) scale(1.03);
+      background:rgba(255,255,255,0.25);
+    }
+    .card h3 {
+      font-size:24px;
+      margin-bottom:10px;
+    }
+    .card p {
+      color:#eef8ff;
+      font-size:14px;
+      margin-bottom:18px;
+    }
+    .card a {
+      background:white;
+      padding:9px 18px;
+      border-radius:6px;
+      color:#0072ff;
+      text-decoration:none;
+      font-weight:600;
+      transition:.2s;
+    }
+    .card a:hover {
+      background:#0072ff;
+      color:white;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: rgba(0,0,0,0.25);
+      padding:35px;
+      text-align:center;
+      color:white;
+      margin-top:40px;
+    }
+    .footer button {
+      background-color:#ff4444;
+      border:none;
+      color:white;
+      padding:10px 25px;
+      border-radius:8px;
+      cursor:pointer;
+      margin-top:15px;
+      transition:.3s;
+    }
+    .footer button:hover {
+      background-color:#cc0000;
+      transform:scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png" alt="FitPro Logo">
+      FitPro
+    </div>
+    <div class="nav-links">
+      <a style="font-weight:600;color:#000;">Home</a>
+      <a href="/predict">Predict</a>
+      <a href="/about">About</a>
+      <a href="/workouts">Workouts</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Welcome, <span style="color:#000; font-weight:700;">{{ user }}</span> 👋</h1>
+    <p>Your ultimate fitness companion! Track workouts, stay motivated, and transform your body.</p>
+    <a href="/workouts"><button>Explore Workouts</button></a>
+  </section>
+
+  <!-- FEATURE CARDS -->
+  <div class="cards">
+    <div class="card">
+      <h3>🔥 Predict</h3>
+      <p>Get personalized diet & workout plan based on your profile.</p>
+      <a href="/predict">Try Now</a>
+    </div>
+    <div class="card">
+      <h3>🏋️ Workouts</h3>
+      <p>View top workouts crafted for strength, weight loss & muscle gain.</p>
+      <a href="/workouts">View</a>
+    </div>
+    <div class="card">
+      <h3>💬 FitBot AI</h3>
+      <p>Ask fitness, diet & gym-related questions anytime.</p>
+      <a href="#" onclick="toggleChat()">Chat</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>&copy; 2025 FitPro | Designed for Fitness Lovers</p>
+    <form action="/logout" method="POST"><button type="submit">Logout</button></form>
+  </div>
+
+  
+   <!-- 💬 Floating Chatbot Button + Chat Window -->
+<div id="chatbot-container">
+  <div id="chatbot-icon" onclick="toggleChat()">
+    💬
+  </div>
+  <div id="chat-window" class="hidden">
+    <div class="chat-header">
+      <h4>FitBot 🤖</h4>
+      <button onclick="toggleChat()">×</button>
+    </div>
+    <div id="chat-messages"></div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ====== Chatbot Style ====== */
+  #chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  #chatbot-icon {
+    background: linear-gradient(135deg, #0072ff, #00f2fe);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+  }
+
+  #chat-window {
+    width: 330px;
+    height: 430px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+  }
+
+  #chat-window.hidden {
+    display: none;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, #0072ff, #00f2fe);
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #chat-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background: #f9f9f9;
+  }
+
+  .chat-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+  }
+
+  .chat-input input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .chat-input button {
+    background: #0072ff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+
+  .user-msg, .bot-msg {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+  }
+
+  .user-msg {
+    background: #0072ff;
+    color: white;
+    align-self: flex-end;
+  }
+
+  .bot-msg {
+    background: #e5e7eb;
+    color: #333;
+    align-self: flex-start;
+  }
+</style>
+
+<script>
+  function toggleChat() {
+    const chat = document.getElementById('chat-window');
+    chat.classList.toggle('hidden');
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chat = document.getElementById("chat-messages");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    chat.innerHTML += `<div class='user-msg'>${msg}</div>`;
+    input.value = "";
+
+    const res = await fetch("/chatbot", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: msg})
+    });
+    const data = await res.json();
+
+    chat.innerHTML += `<div class='bot-msg'>${data.reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }
+</script>
+ 
+
+</body>
+</html>

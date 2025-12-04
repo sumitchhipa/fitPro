@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - FitPro</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 26px;
+      color: white;
+      font-weight: bold;
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      margin-right: 10px;
+      border-radius: 50%;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #000;
+    }
+
+    /* Contact Header */
+    .contact-header {
+      text-align: center;
+      color: white;
+      padding: 70px 20px 40px;
+    }
+
+    .contact-header h1 {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .contact-header p {
+      font-size: 18px;
+      color: #f0f0f0;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 50px;
+      padding: 60px 40px;
+    }
+
+    .contact-form {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 40px;
+      width: 360px;
+      color: white;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .contact-form h2 {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .contact-form textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #fff;
+      color: #0072ff;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background-color: #0072ff;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Contact Info */
+    .contact-info {
+      color: white;
+      max-width: 400px;
+    }
+
+    .contact-info h2 {
+      margin-bottom: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+    }
+
+    .info-item span {
+      font-size: 20px;
+      margin-right: 15px;
+    }
+
+    .info-item p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    /* Footer */
+    .footer {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      text-align: center;
+      color: white;
+    }
+
+    .footer a {
+      color: white;
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png" alt="FitPro Logo">
+      FitPro
+    </div>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a href="/predict">predict</a>
+      <a href="/about">About</a>
+      <a href="/workouts">Workouts</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="contact-header">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you! Whether you have questions, suggestions, or feedback — we’re here to help.</p>
+  </section>
+
+  <section class="contact-container">
+    <div class="contact-info">
+      <h2>Get In Touch</h2>
+      <div class="info-item">
+        <span>📞</span>
+        <p>+91 8955503987</p>
+      </div>
+      <div class="info-item">
+        <span>📧</span>
+        <p>support@fitpro.com</p>
+      </div>
+      <div class="info-item">
+        <span>📍</span>
+        <p>Bagru walon ka rasta jaipur, India</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h2>Send Message</h2>
+      <form action="/contact" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <textarea name="message" placeholder="Your Message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>&copy; 2025 FitPro | Designed with 💙 for fitness lovers</p>
+    <p><a href="/home">Back to Home</a></p>
+     <form action="/logout" method="POST">
+      <button type="submit">Logout</button>
+  </div>
+  
+  <!-- 💬 Floating Chatbot Button + Chat Window -->
+<div id="chatbot-container">
+  <div id="chatbot-icon" onclick="toggleChat()">
+    💬
+  </div>
+  <div id="chat-window" class="hidden">
+    <div class="chat-header">
+      <h4>FitBot 🤖</h4>
+      <button onclick="toggleChat()">×</button>
+    </div>
+    <div id="chat-messages"></div>
+    <div class="chat-input">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ====== Chatbot Style ====== */
+  #chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  #chatbot-icon {
+    background: linear-gradient(135deg, #0072ff, #00f2fe);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0,0,0,0.2);
+  }
+
+  #chat-window {
+    width: 330px;
+    height: 430px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+  }
+
+  #chat-window.hidden {
+    display: none;
+  }
+
+  .chat-header {
+    background: linear-gradient(135deg, #0072ff, #00f2fe);
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #chat-messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    background: #f9f9f9;
+  }
+
+  .chat-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+  }
+
+  .chat-input input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .chat-input button {
+    background: #0072ff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+
+  .user-msg, .bot-msg {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+  }
+
+  .user-msg {
+    background: #0072ff;
+    color: white;
+    align-self: flex-end;
+  }
+
+  .bot-msg {
+    background: #e5e7eb;
+    color: #333;
+    align-self: flex-start;
+  }
+</style>
+
+<script>
+  function toggleChat() {
+    const chat = document.getElementById('chat-window');
+    chat.classList.toggle('hidden');
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chat = document.getElementById("chat-messages");
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    chat.innerHTML += `<div class='user-msg'>${msg}</div>`;
+    input.value = "";
+
+    const res = await fetch("/chatbot", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: msg})
+    });
+    const data = await res.json();
+
+    chat.innerHTML += `<div class='bot-msg'>${data.reply}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }
+</script>
+  
+</body>
+</html>

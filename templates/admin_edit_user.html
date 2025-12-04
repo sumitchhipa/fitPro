@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit User</title></head>
+<body>
+  <h2>Edit User: {{ username }}</h2>
+  <form method="POST">
+    Email: <input type="email" name="email" value="{{ data.email }}"><br>
+    Phone: <input type="text" name="phone" value="{{ data.phone }}"><br>
+    Gender: <input type="text" name="gender" value="{{ data.gender }}"><br>
+    Age: <input type="text" name="age" value="{{ data.age }}"><br>
+    <button type="submit">Save Changes</button>
+  </form>
+  <a href="/admin/users">⬅ Back</a>
+</body>
+</html>

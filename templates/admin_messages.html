@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitPro | Admin Messages</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3a6186, #89253e);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      background: rgba(0,0,0,0.3);
+      width: 100%;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 30px;
+      width: 90%;
+      max-width: 900px;
+      margin-top: 30px;
+      backdrop-filter: blur(12px);
+      color: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fff;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(0, 0, 0, 0.4);
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    tr:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    button {
+      background: #ff4b2b;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e03a1d;
+    }
+
+    .back-btn {
+      margin-top: 25px;
+      display: inline-block;
+      background: #3a6186;
+      padding: 10px 20px;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: #89253e;
+    }
+
+    .no-msg {
+      text-align: center;
+      color: #eee;
+      padding: 20px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📨 User Messages - FitPro Admin</h1>
+  </header>
+
+  <div class="container">
+    <h2>Messages from Users</h2>
+
+    {% if messages %}
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for key, msg in messages.items() %}
+            <tr>
+              <td>{{ msg.name }}</td>
+              <td>{{ msg.email }}</td>
+              <td>{{ msg.message }}</td>
+              <td>
+                <form method="POST" action="/admin/message/delete/{{ key }}">
+                  <button type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="no-msg">No messages found yet.</div>
+    {% endif %}
+
+    <a href="/admin/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+  </div>
+</body>
+</html>

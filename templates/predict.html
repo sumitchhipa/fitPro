@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FitPro - Predict</title>
+    <style>
+        body{font-family:Poppins, sans-serif;background:linear-gradient(135deg,#4facfe,#00f2fe);margin:0;padding:0;color:white;}
+
+        /* navbar copy from home */
+        .navbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 60px;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(10px);
+          position: sticky;
+          top: 0;
+          z-index: 10;
+        }
+        .logo {
+          display: flex;
+          align-items: center;
+          font-size: 26px;
+          color: white;
+          font-weight: bold;
+        }
+        .logo img {
+          width: 45px;
+          height: 45px;
+          margin-right: 10px;
+          border-radius: 50%;
+        }
+        .nav-links a {
+          color: white;
+          text-decoration: none;
+          margin: 0 18px;
+          font-weight: 500;
+          font-size: 16px;
+          transition: all 0.3s ease;
+        }
+        .nav-links a:hover {color:#000;}
+
+        /* form box */
+        .box{
+            background:rgba(255,255,255,0.15);
+            padding:40px;
+            border-radius:14px;
+            width:380px;
+            backdrop-filter:blur(12px);
+            margin:80px auto;
+        }
+        input,select,button{width:100%;padding:12px;margin:10px 0;border:none;border-radius:8px;}
+        button{background:white;color:#0072ff;font-weight:bold;cursor:pointer;}
+        button:hover{transform:scale(1.03);background:#0072ff;color:white;}
+        .result{margin-top:20px;padding:15px;border-radius:8px;background:white;color:#0072ff;text-align:center;font-weight:bold;}
+    </style>
+</head>
+<body>
+
+  <!-- SAME NAVBAR AS HOME -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png" alt="FitPro Logo">
+      FitPro
+    </div>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a style="color:#000;font-weight:600;">Predict</a>
+      <a href="/about">About</a>
+      <a href="/workouts">Workouts</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+
+<div class="box">
+    <h2>Prediction</h2>
+    <form method="POST">
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="number" name="weight" placeholder="Weight (kg)" required>
+        <input type="number" name="height" placeholder="Height (cm)" required>
+        
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        {{ result }}
+    </div>
+    {% endif %}
+    {% if advice %}
+<div class="result" style="background:white;color:#333;">
+  {{ advice }}
+</div>
+{% endif %}
+
+{% if week_plan %}
+<div style="margin-top:20px;text-align:left;background:white;color:#333;padding:20px;border-radius:12px;">
+  <h3 style="text-align:center;color:#0072ff;">7-Day Personalized Plan</h3>
+  <ul>
+    {% for day in week_plan %}
+      <li><strong>{{ day.day }}</strong>: {{ day.workout }} — <em>{{ day.diet }}</em></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FitPro | Admin Dashboard</title>
+  <style>
+    :root {
+      --bg1: #4facfe;
+      --bg2: #00f2fe;
+      --card-bg: rgba(255, 255, 255, 0.12);
+      --text: #fff;
+      --accent: #00d2ff;
+      --hover: rgba(255, 255, 255, 0.25);
+      --shadow: rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, var(--bg1), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 0;
+      position: fixed;
+      height: 100%;
+      box-shadow: 0 4px 30px var(--shadow);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--accent);
+      font-size: 24px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px var(--accent);
+    }
+
+    .sidebar a {
+      color: #eaf8ff;
+      text-decoration: none;
+      padding: 14px 20px;
+      margin: 6px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: var(--hover);
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--accent);
+    }
+
+    /* Main */
+    .main {
+      margin-left: 260px;
+      padding: 40px;
+      flex: 1;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    /* Header Styling */
+    header {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 6px 18px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 32px;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 0 10px #00e1ff, 0 0 20px #00e1ff;
+      animation: glow 2s infinite alternate;
+      position: relative;
+      display: inline-block;
+    }
+
+    header h1::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      border-radius: 2px;
+      box-shadow: 0 0 15px #00c6ff;
+      animation: slideUnderline 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00e1ff, 0 0 20px #00e1ff; }
+      to { text-shadow: 0 0 25px #00f2fe, 0 0 40px #00c6ff; }
+    }
+
+    @keyframes slideUnderline {
+      from { width: 100px; opacity: 0.7; }
+      to { width: 160px; opacity: 1; }
+    }
+
+    .welcome {
+      margin-top: 40px;
+      background: var(--card-bg);
+      padding: 35px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px var(--shadow);
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+    }
+
+    .welcome:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px var(--accent);
+    }
+
+    .welcome h2 {
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .cards {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.08));
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 0 25px var(--accent);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #d8f6ff;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: #eaf8ff;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>FitPro Admin</h2>
+    <a href="/admin/users">👥 Users</a>
+    <a href="/admin/workouts">🏋️ Workouts</a>
+    <a href="/admin/messages">💬 Messages</a>
+    <a href="/admin/logout">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <header>
+      <h1>⚙️ Admin Dashboard</h1>
+    </header>
+
+    <div class="welcome">
+      <h2>Welcome, {{ session.admin }}</h2>
+      <p>Manage your platform data efficiently with style 🚀</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>👥 Users</h3>
+        <p>View and manage all registered users.</p>
+      </div>
+
+      <div class="card">
+        <h3>🏋️ Workouts</h3>
+        <p>Add, update, or remove workout plans.</p>
+      </div>
+
+      <div class="card">
+        <h3>💬 Messages</h3>
+        <p>Read user feedback and contact messages.</p>
+      </div>
+
+      <div class="card">
+        <h3>📊 Analytics</h3>
+        <p>View performance metrics and reports.</p>
+      </div>
+    </div>
+
+    <footer>© 2025 FitPro Admin Panel | Designed by Sumit 💙</footer>
+  </div>
+</body>
+</html>
